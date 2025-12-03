@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+    <title>ROI Calculator</title>
+  </head>
+
+  <body>
+
+  
+
+
+    <nav class="relative bg-[#01539c] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10">
+        <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+          <div class="relative flex h-16 items-center justify-between">
+
+            <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
+              <div class="flex shrink-0 items-center">
+                <img src="img/UA-Logo.webp" alt="Your Company" class="h-8 w-auto" />
+              </div>
+              <div class="hidden sm:ml-6 sm:block">
+                <div class="flex space-x-4">
+                  <!-- Current: "bg-gray-950/50 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
+                  <a href="#" aria-current="page" class="rounded-md bg-gray-950/50 px-3 py-2 text-sm font-medium text-white">Dashboard</a>
+                  <a href="#" class="rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-white/5 ">Costs</a>
+                  <a href="#" class="rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-white/5  ">Benefits</a>
+                  <a href="#" class="rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-white/5 ">Inputs</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+        <div class="max-w-6xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Analytics Valorization</h1>
+            <p class="text-xl text-gray-500">Model the return on investment for your data and AI initiatives.</p>
+        </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+       <div class="lg:col-span-2">
+
+        <!-- Interface Section  -->
+        <form id="roiForm" class="bg-white p-6 md:p-8 rounded-xl shadow-2xl space-y-8">
+           <h2 class="text-xl font-semibold text-gray-700 mb-4">Interfaces Required</h2>
+           
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="integrations">Interface:</label>
+                <select name="integrations" id="integrations">
+                  <option value="Head-end System">HES</option>
+                  <option value="MDM">MDM</option>
+                  <option value="CIS">CIS</option>
+                  <option value="OMS">OMS</option>
+                </select>
+            
+            </div>
+
+
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="integrations">Interface:</label>
+                <select name="integrations" id="integrations">
+                  <option value="Head-end System">HES</option>
+                  <option value="MDM">MDM</option>
+                  <option value="CIS">CIS</option>
+                  <option value="OMS">OMS</option>
+                </select>
+            
+            </div>
+
+
+               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="integrations">Interface:</label>
+                <select name="integrations" id="integrations">
+                  <option value="Head-end System">HES</option>
+                  <option value="MDM">MDM</option>
+                  <option value="CIS">CIS</option>
+                  <option value="OMS">OMS</option>
+                </select>
+            
+            </div>
+
+          
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t-2 border-gray-300 pt-4">
+          <h4 class="text-lg font-semibold text-gray-700"> Total Cost </h4>
+          <span id="totalCost" class="text-xl font-bold text-blue-600">$0</span>
+          </div>
+      <!-- Staff Section -->
+        <div>
+           <h2 class="text-xl font-semibold text-gray-700 mb-4">  Data Staff </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="numStaff">Number of Staff:</label>
+              <input type="number" id="numStaff" name="numStaff" min="0" value="0" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="avgSalary">Average Salary (Annual):</label>
+              <input type="number" id="avgSalary" name="avgSalary" min="0" value="0" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="contractorCosts">Contractor Costs (Annual):</label>
+              <input type="number" id="contractorCosts" name="contractorCosts" min="0" value="0" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t-2 border-gray-300 pt-6 mt-4">
+            <h4 class="text-lg font-semibold text-gray-700"> Total Cost </h4>
+            <span id="totalCost" class="text-xl font-bold text-blue-600">$0</span>
+            </div>
+        </div>
+
+
+      <!-- Licenses & Hosting Section -->
+
+        <div>
+           <h2 class="text-xl font-semibold text-gray-700 mb-4">Licenses & Hosting </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="azureAnnualFees">Azure Annual Fees:</label>
+              <input type="number" id="azureAnnualFees" name="azureAnnualFees" min="0" value="0" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="presentationPlatform">Presentation Platform:</label>
+              <input type="number" id="presentationPlatform" name="presentationPlatform" min="0" value="0" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="snowflake">Snowflake:</label>
+              <input type="number" id="snowflake" name="snowflake" min="0" value="0" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t-2 border-gray-300 pt-6 mt-4">
+            <h4 class="text-lg font-semibold text-gray-700"> Total Cost </h4>
+            <span id="totalCost" class="text-xl font-bold text-blue-600">$0</span>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+
+        
+        <div>
+           <h3 class="text-xl font-semibold text-gray-700 mb-4">Meter Exchange Dashboard </h3>
+           <h2 class="text-l font-semibold text-gray-700 mb-4">Reporting Time Savings </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="meterExchangeHours">Hours Per Week:</label>
+              <input type="number" id="meterExchangeHours" name="meterExchangeHours" min="0" value="0" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="meterExchangeDollarPerHour">Dollar Per Hours:</label>
+              <input type="number" id="meterExchangeDollarPerHour" name="meterExchangeDollarPerHour" min="0" value="0" />
+            </div>
+
+             <h2 class="text-l font-semibold text-gray-700 my-4">RTU Cost Avoidance</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="reductionInRTUVolume">Reduction in RTU Volume (%):</label>
+              <input type="number" id="reductionInRTUVolume" name="reductionInRTUVolume" min="0" value="0" />
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="rtuEventsPerWeek">RTU Events Per Week:</label>
+              <input type="number" id="rtuEventsPerWeek" name="rtuEventsPerWeek" min="0" value="0" />
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label for="costPerRTUEvent">Cost Per RTU Event:</label>
+              <input type="number" id="costPerRTUEvent" name="costPerRTUEvent" min="0" value="0" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t-2 border-gray-300 pt-6 mt-4">
+            <h4 class="text-lg font-semibold text-gray-700"> Total Cost </h4>
+            <span id="totalCost" class="text-xl font-bold text-blue-600">$0</span>
+            </div>
+        </div>
+
+
+
+
+
+      
+
+      
+
+
+
+      <div>
+
+
+      </div>
+         
+
+
+        </form>
+      
+        
+        
+      
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+
+    
+    
+    
+    
+    
+
+
+
+
+
+ 
+
+  </body>
+
+</html>

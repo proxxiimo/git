@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics ROI Calculator</title>
+    <!-- Step 1.2: Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for professional aesthetic and interactivity */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #333;
+        }
+        .input-group input {
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #10b981; /* Emerald-500 */
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">Analytics ROI Calculator</h1>
+            <p class="text-xl text-gray-500">Model the return on investment for your data and AI initiatives.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Input Form (Occupies 2/3 width on desktop) -->
+            <div class="lg:col-span-2">
+                <!-- Step 1.3: Create Input Structure -->
+                <form id="roiForm" class="bg-white p-6 md:p-8 rounded-xl shadow-2xl space-y-8">
+                    
+                    <!-- Section: Project Context -->
+                    <div class="border-b border-gray-200 pb-4">
+                        <h2 class="text-2xl font-semibold text-gray-700 mb-4">1. Project Context</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="input-group">
+                                <label for="annualCompanyRevenue" class="block text-sm font-medium text-gray-700">Annual Company Revenue ($)</label>
+                                <input type="number" id="annualCompanyRevenue" placeholder="e.g., 5000000" value="10000000" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                            <div class="input-group">
+                                <label for="projectDurationYears" class="block text-sm font-medium text-gray-700">Project Duration (Years)</label>
+                                <input type="number" id="projectDurationYears" placeholder="e.g., 1.5" value="1" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Benefit Inputs -->
+                    <div class="border-b border-gray-200 pb-4">
+                        <h2 class="text-2xl font-semibold text-gray-700 mb-4">2. Anticipated Annual Benefits</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="input-group">
+                                <label for="revenueImpactPercent" class="block text-sm font-medium text-gray-700">Revenue Impact (%)</label>
+                                <input type="number" id="revenueImpactPercent" placeholder="e.g., 3.0" value="2.5" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                                <p class="text-xs text-gray-500 mt-1">Expected increase in annual revenue from insights.</p>
+                            </div>
+                            <div class="input-group">
+                                <label for="hoursSavedPerWeek" class="block text-sm font-medium text-gray-700">Manual Task Reduction (Hours/Week)</label>
+                                <input type="number" id="hoursSavedPerWeek" placeholder="e.g., 20" value="15" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                                <p class="text-xs text-gray-500 mt-1">Total time saved by staff due to automation/efficiency.</p>
+                            </div>
+                            <div class="input-group">
+                                <label for="hourlyLaborRate" class="block text-sm font-medium text-gray-700">Average Hourly Labor Rate ($)</label>
+                                <input type="number" id="hourlyLaborRate" placeholder="e.g., 75" value="75" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Cost Inputs -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-gray-700 mb-4">3. Investment Costs (Annualized)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="input-group">
+                                <label for="dsFTEs" class="block text-sm font-medium text-gray-700">Data Scientists / Analysts (FTEs)</label>
+                                <input type="number" id="dsFTEs" placeholder="e.g., 1.5" value="1.0" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                            <div class="input-group">
+                                <label for="dsSalary" class="block text-sm font-medium text-gray-700">Average All-in Salary ($)</label>
+                                <input type="number" id="dsSalary" placeholder="e.g., 150000" value="120000" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                            <div class="input-group">
+                                <label for="licenseFeesPerYear" class="block text-sm font-medium text-gray-700">Software/License Fees (Per Year, $)</label>
+                                <input type="number" id="licenseFeesPerYear" placeholder="e.g., 10000" value="5000" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                            <div class="input-group">
+                                <label for="cloudCostPerMonth" class="block text-sm font-medium text-gray-700">Cloud Compute/Storage (Per Month, $)</label>
+                                <input type="number" id="cloudCostPerMonth" placeholder="e.g., 500" value="300" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Button (Clear/Reset - Phase 4.2) -->
+                    <div class="flex justify-end pt-4">
+                        <button type="button" id="clearButton" class="px-6 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-150 ease-in-out">
+                            Reset Form
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Output Dashboard (Occupies 1/3 width on desktop) -->
+             <div class="lg:col-span-1">
+                <!-- Step 1.4: Create Output Structure -->
+                <div class="sticky top-8 bg-white p-6 md:p-8 rounded-xl shadow-2xl border-t-4 border-emerald-500">
+                    <h2 class="text-2xl font-semibold text-gray-700 mb-6">ROI Summary</h2>
+                    
+                    <!-- Headline ROI Percentage -->
+                    <div class="text-center mb-8 bg-gray-50 p-6 rounded-lg border">
+                        <p class="text-lg font-medium text-gray-600">Total Return On Investment (ROI)</p>
+                        <p id="roiPercentOutput" class="text-6xl font-extrabold text-gray-500 transition duration-300 ease-in-out">0.00%</p>
+                    </div>
+
+                    <!-- Financial Breakdown Table -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-emerald-50">
+                            <span class="text-lg font-medium text-emerald-800">Total Benefits</span>
+                            <span id="benefitOutput" class="text-lg font-bold text-emerald-800">$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-red-50">
+                            <span class="text-lg font-medium text-red-800">Total Costs</span>
+                            <span id="costOutput" class="text-lg font-bold text-red-800">$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg border-t-2 border-gray-300 pt-4 mt-4">
+                            <span class="text-xl font-bold text-gray-800">Net Profit / Loss</span>
+                            <span id="netProfitOutput" class="text-xl font-bold text-gray-800">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- PHASE 2: CORE JAVASCRIPT LOGIC ---
+
+        const roiForm = document.getElementById('roiForm');
+
+        /**
+         * Step 2.1: Helper function to safely retrieve and parse input values.
+         * Ensures non-negative numbers and defaults to 0 if input is empty or invalid.
+         */
+        const getInputValue = (id) => {
+            const element = document.getElementById(id);
+            // Get value, trim whitespace, and default to '0' if empty
+            const rawValue = element ? element.value.trim() : '0';
+            let value = parseFloat(rawValue);
+
+            if (isNaN(value) || value < 0) {
+                // Phase 4.1: Basic Validation - ensure non-negative
+                element.classList.add('border-red-500');
+                return 0;
+            } else {
+                element.classList.remove('border-red-500');
+                return value;
+            }
+        };
+
+        /**
+         * Step 2.2: Calculates the total investment cost for the entire project duration.
+         */
+        const calculateTotalCosts = () => {
+            // Retrieve contextual data
+            const projectDurationYears = getInputValue('projectDurationYears');
+
+            // Retrieve cost inputs
+            const dsFTEs = getInputValue('dsFTEs');
+            const dsSalary = getInputValue('dsSalary');
+            const licenseFeesPerYear = getInputValue('licenseFeesPerYear');
+            const cloudCostPerMonth = getInputValue('cloudCostPerMonth');
+
+            // Calculate personnel costs: FTEs * Annual Salary
+            const personnelCost = dsFTEs * dsSalary;
+            
+            // Calculate technology/infra costs: Annual Licenses + (Monthly Cloud * 12)
+            const techCost = licenseFeesPerYear + (cloudCostPerMonth * 12);
+
+            // Total Project Cost = (Personnel + Tech) * Duration
+            const totalAnnualCost = personnelCost + techCost;
+            return totalAnnualCost * projectDurationYears;
+        };
+
+        /**
+         * Step 2.3: Calculates the total monetary benefits generated over the entire project duration.
+         */
+        const calculateTotalBenefits = () => {
+            // Retrieve contextual data
+            const annualCompanyRevenue = getInputValue('annualCompanyRevenue');
+            const projectDurationYears = getInputValue('projectDurationYears');
+
+            // Retrieve benefit inputs
+            const revenueImpactPercent = getInputValue('revenueImpactPercent');
+            const hoursSavedPerWeek = getInputValue('hoursSavedPerWeek');
+            const hourlyLaborRate = getInputValue('hourlyLaborRate');
+
+            // 1. Revenue Impact Value: Annual Revenue * Impact %
+            const revenueImpactValue = annualCompanyRevenue * (revenueImpactPercent / 100);
+
+            // 2. Efficiency Savings: Hours Saved/Week * 52 Weeks * Hourly Rate
+            const efficiencySavings = hoursSavedPerWeek * 52 * hourlyLaborRate;
+
+            const totalAnnualBenefit = revenueImpactValue + efficiencySavings;
+            return totalAnnualBenefit * projectDurationYears;
+        };
+
+        /**
+         * Step 2.4: Calculates the final ROI percentage.
+         */
+        const calculateROI = () => {
+            const totalBenefits = calculateTotalBenefits();
+            const totalCosts = calculateTotalCosts();
+            const netProfit = totalBenefits - totalCosts;
+
+            let roi;
+
+            if (totalCosts === 0) {
+                // Handle division by zero
+                roi = netProfit >= 0 ? 9999.99 : -100; // Treat as "Infinite" or -100 if cost is zero but negative profit
+            } else {
+                // Standard ROI calculation
+                roi = (netProfit / totalCosts) * 100;
+            }
+
+            // Return all components for the dashboard
+            return {
+                roi,
+                totalBenefits,
+                totalCosts,
+                netProfit
+            };
+        };
+
+        /**
+         * Step 3.2: Updates the output dashboard with formatted results.
+         */
+        const updateOutput = (data) => {
+            const roiOutput = document.getElementById('roiPercentOutput');
+            const benefitOutput = document.getElementById('benefitOutput');
+            const costOutput = document.getElementById('costOutput');
+            const netProfitOutput = document.getElementById('netProfitOutput');
+
+            // Currency formatter
+            const formatCurrency = (value) => {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0 // Keep it clean
+                }).format(value);
+            };
+
+            // ROI Percentage Display
+            const roiText = data.roi.toFixed(2) + '%';
+            roiOutput.textContent = roiText;
+
+            // Conditional styling for ROI headline
+            roiOutput.classList.remove('text-emerald-600', 'text-red-600', 'text-gray-500');
+            if (data.roi > 0) {
+                roiOutput.classList.add('text-emerald-600');
+            } else if (data.roi < 0) {
+                roiOutput.classList.add('text-red-600');
+            } else {
+                 roiOutput.classList.add('text-gray-500');
+            }
+
+            // Financial Breakdown
+            benefitOutput.textContent = formatCurrency(data.totalBenefits);
+            costOutput.textContent = formatCurrency(data.totalCosts);
+            netProfitOutput.textContent = formatCurrency(data.netProfit);
+            
+            // Conditional styling for Net Profit
+            netProfitOutput.classList.remove('text-emerald-600', 'text-red-600', 'text-gray-800');
+            if (data.netProfit > 0) {
+                netProfitOutput.classList.add('text-emerald-600');
+            } else if (data.netProfit < 0) {
+                netProfitOutput.classList.add('text-red-600');
+            } else {
+                 netProfitOutput.classList.add('text-gray-800');
+            }
+        };
+
+        // --- PHASE 3: INTERACTIVITY ---
+
+        /**
+         * Step 3.3: Main application loop triggered on input change.
+         */
+        const runCalculation = () => {
+            const results = calculateROI();
+            updateOutput(results);
+        };
+
+        // Attach real-time input listeners (Step 3.3)
+        roiForm.addEventListener('input', runCalculation);
+
+        // --- PHASE 4: REFINEMENT ---
+
+        // Step 4.2: Implement Clear/Reset Functionality
+        document.getElementById('clearButton').addEventListener('click', () => {
+            roiForm.reset();
+            runCalculation(); // Recalculate with all zero/default values
+        });
+        
+        // Initial run on load (Step 2.5)
+        runCalculation();
+    </script>
+</body>
+</html>
